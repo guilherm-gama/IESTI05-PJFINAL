@@ -136,8 +136,15 @@
 2. **Criação da Memória Permanente de Contexto:**
    - Leitura do modelo de governança e documentação de contexto em `\\wsl.localhost\Ubuntu-24.04\home\guilhermegama\projetos\v2xSRA\AI_MEMORY.md`.
    - Criação deste documento [AI_MEMORY.md](file:///home/guilhermegama/faculdade/IESTI05/ProjetoFinal/AI_MEMORY.md) no diretório local, adaptando com fidelidade a estrutura de governança (Princípios permanentes, Status técnico da sprint com aprovação prévia, Mapa rápido do repositório, Divisão de papéis da equipe, Checklist do edital e Log histórico append-only de sessões).
+3. **Validação do Modelo LAYA e Hardware:**
+   - Validação da execução e inferência real do modelo LAYA (`convaiinnovations/laya`) no ambiente local (`prototipo_beta/venv`).
+   - Análise de hardware comprovando compatibilidade total simultânea da câmera (MIPI-CSI no Qualcomm QRB2210) e do microsservo SG90 (pinos 5V, GND e D9 PWM no STM32U585) no Arduino UNO Q, sem necessidade de shields adicionais.
+4. **Versionamento e Publicação no GitHub:**
+   - Criação dos arquivos [.gitignore](file:///home/guilhermegama/faculdade/IESTI05/ProjetoFinal/.gitignore), [requirements.txt](file:///home/guilhermegama/faculdade/IESTI05/ProjetoFinal/prototipo_beta/requirements.txt) e [README.md](file:///home/guilhermegama/faculdade/IESTI05/ProjetoFinal/README.md).
+   - Inicialização do repositório Git local na branch `main`, vinculação ao repositório remoto `git@github.com:guilherm-gama/IESTI05-PJFINAL.git` e realização do primeiro `git push` com sucesso.
 
 **Próximos passos (A iniciar na próxima sessão):**
+- [ ] Convidar os demais membros da equipe como colaboradores no repositório GitHub (`Settings` -> `Collaborators`).
 - [ ] Definir o conjunto físico de objetos para teste (ex: tampinhas PET) e dar início à captura de fotos para o dataset no Roboflow.
 - [ ] Criar o sketch C++ para o STM32U585 controlando as posições do microsservo SG90 (0°, -45°, +45°, 90°).
 - [ ] Preparar a migração do pipeline do [app.py](file:///home/guilhermegama/faculdade/IESTI05/ProjetoFinal/prototipo_beta/app.py) para o hardware do Arduino UNO Q.
