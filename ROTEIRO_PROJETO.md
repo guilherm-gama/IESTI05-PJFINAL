@@ -86,19 +86,7 @@ O projeto utiliza uma arquitetura híbrida de três camadas que aproveita o pode
 
 ---
 
-## 4. Cronograma de Execução (Até 22 de Outubro)
-
-| Período | Meta Principal | Responsáveis |
-| :--- | :--- | :--- |
-| **Dias 10 a 12/10** | • Montagem da bancada física (ou preparação do vídeo da esteira)<br>• Coleta e anotação do dataset no Roboflow | Pessoa 1<br>Pessoa 2 |
-| **Dias 13 a 15/10** | • Treinamento do modelo no Colab e exportação INT8 `.tflite`<br>• Teste do LAYA no Linux do Arduino UNO Q<br>• Código C++ do servo no STM32 | Pessoa 2<br>Pessoa 3<br>Pessoa 1 |
-| **Dias 16 a 18/10** | • Integração ponta a ponta (Câmera $\rightarrow$ TFLite $\rightarrow$ LAYA $\rightarrow$ Servo)<br>• Dashboard Flask com telemetria (FPS, CPU) | Pessoa 3<br>Pessoa 1 |
-| **Dias 19 a 20/10** | • Gravação e edição dos vídeos (Apresentação de 10 min + Demo de 5 min)<br>• Redação final do Relatório Técnico | Pessoa 4<br>Toda a equipe |
-| **Dias 21 a 22/10** | • Testes finais de estresse e conferência dos critérios do edital<br>• Empacotamento do ZIP e submissão no Moodle (até 23:59) | Toda a equipe |
-
----
-
-## 5. Checklist de Sucesso dos Requisitos do Edital
+## 4. Checklist de Sucesso dos Requisitos do Edital
 
 - [ ] Câmera processando em tempo real com FPS $\ge 0.5$ (Meta no UNO Q: 3 a 5 FPS).
 - [ ] Acurácia do modelo de visão no conjunto de testes $\ge 70\%$.

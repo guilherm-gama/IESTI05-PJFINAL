@@ -26,7 +26,7 @@ Este projeto implementa uma **célula automatizada de controle de qualidade e tr
 ## Estrutura do Repositório
 
 ```text
-├── ROTEIRO_PROJETO.md       # Especificação técnica completa, arquitetura e cronograma
+├── ROTEIRO_PROJETO.md       # Especificação técnica completa, arquitetura e checklist
 ├── GUIA_VERSAO_BETA.md      # Guia passo a passo de desenvolvimento do protótipo SIL
 ├── README.md                # Apresentação do projeto e instruções de execução
 └── prototipo_beta/          # Protótipo preliminar Software-in-the-Loop (SIL)
