@@ -30,6 +30,7 @@ prototipo_beta/video_teste.mp4
 scratch/
 .system_generated/
 
-# Memória de Contexto Local (Privada)
+# Memória de Contexto e Documentos Locais (Privados)
 AI_MEMORY.md
+GUIA_VERSAO_BETA_LOCAL.md
 

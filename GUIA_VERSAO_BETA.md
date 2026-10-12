@@ -123,19 +123,4 @@ Para acessar a interface a partir de outro dispositivo (celular, tablet ou outro
 1. Obtenha o endereço IP local da máquina que executa o servidor (via `ip addr` no Linux ou `ipconfig` no Windows).
 2. No dispositivo remoto, acesse no navegador: `http://<IP_DA_MAQUINA>:5000`.
 
----
 
-## 7. Roteiro de Demonstração e Validação Técnica
-
-Ao demonstrar a aplicação para avaliação ou auditoria técnica:
-
-1. **Apresentação da Arquitetura (Visão Geral):**
-   * Destacar a divisão em três camadas: Percepção (Visão Computacional), Cognição Rápida (Modelo LAYA em formato *System One*) e Atuação Determinística (Controle físico via microcontrolador).
-2. **Validação do Fluxo Operacional:**
-   * Apresentar o feed em tempo real com caixas delimitadoras e classes de defeito (`peça_conforme`, `defeito_superficial`, `defeito_estrutural`).
-   * Demonstrar como o estado da peça é empacotado em JSON e consumido pelo motor LAYA.
-   * Evidenciar a distribuição calibrada de probabilidades e a latência de tomada de decisão (em milissegundos).
-3. **Validação da Camada de Atuação:**
-   * Mostrar a resposta instantânea da cancela virtual (`STM32Mock`), comprovando o desvio de peças para os canais corretos (Aprovação, Retrabalho ou Descarte/Sucata).
-4. **Transição para Hardware Embarcado:**
-   * Enfatizar que a lógica do `app.py` é diretamente transferível para a partição Debian Linux do Arduino UNO Q, substituindo o mock pela comunicação serial direta com o firmware do STM32U585.
