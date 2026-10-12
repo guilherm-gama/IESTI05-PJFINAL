@@ -29,3 +29,7 @@ prototipo_beta/video_teste.mp4
 *.log
 scratch/
 .system_generated/
+
+# Memória de Contexto Local (Privada)
+AI_MEMORY.md
+

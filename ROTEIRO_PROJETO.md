@@ -51,23 +51,23 @@ O projeto utiliza uma arquitetura híbrida de três camadas que aproveita o pode
 
 ---
 
-## 3. Divisão de Funções da Equipe (4 Pessoas)
+## 3. Divisão de Funções da Equipe (4 Frentes)
 
-### 👤 Pessoa 1: Hardware, Bancada e Controle Físico (Mecânica & STM32)
+### Frente 1: Hardware, Bancada e Controle Físico (Mecânica & STM32)
 * **Responsabilidades:**
   1. Construir a bancada mecânica de testes: rampa de gravidade, suporte estável para a câmera do Arduino e suporte para o microsservo (cancela).
   2. Desenvolver o código/sketch C++ no STM32U585 do Arduino UNO Q para controlar o servomotor (posições: Aprovado / Descarte) e LEDs de status (Verde / Vermelho).
   3. Estabelecer a comunicação interna entre o Linux e o STM32 (via App Lab / porta serial interna).
   4. **Garantir o Plano B:** Gravar um vídeo nítido de 1 minuto em looping das peças caso a rampa física apresente problemas antes da entrega.
 
-### 👤 Pessoa 2: Visão Computacional e Dataset (Computer Vision Lead)
+### Frente 2: Visão Computacional e Dataset (Computer Vision Lead)
 * **Responsabilidades:**
   1. Selecionar os objetos de teste (sugestão: tampinhas de garrafa PET – normais, amassadas, riscadas e cortadas).
   2. Coletar fotos na própria iluminação da bancada e subir no **Roboflow**.
   3. Fazer as anotações das *bounding boxes* (classes: `peca_ok`, `defeito_leve`, `defeito_grave`) e aplicar *Data Augmentation*.
   4. Treinar o modelo leve (`YOLOv8n` ou `MobileNetV3`) no Google Colab, quantizar para **TensorFlow Lite (INT8)** e garantir os critérios do edital: acurácia $\ge 70\%$.
 
-### 👤 Pessoa 3: Integração de Software, LAYA e Interface Web (Software Lead)
+### Frente 3: Integração de Software, LAYA e Interface Web (Software Lead)
 * **Responsabilidades:**
   1. Escrever o script Python principal no ambiente Debian Linux do Arduino UNO Q.
   2. Implementar a pipeline: leitura da câmera $\rightarrow$ inferência do modelo TFLite $\rightarrow$ montagem do JSON de estado.
@@ -75,7 +75,7 @@ O projeto utiliza uma arquitetura híbrida de três camadas que aproveita o pode
   4. Criar o painel web local em **Flask**: exibir o streaming da câmera com caixas delimitadoras, métricas do sistema (FPS, uso de CPU) e o veredito do LAYA em tempo real.
   5. Enviar o comando final de decisão para o sketch do STM32 (Pessoa 1).
 
-### 👤 Pessoa 4: Documentação Técnica, Métricas e Demonstração em Vídeo (QA & Delivery)
+### Frente 4: Documentação Técnica, Métricas e Demonstração em Vídeo (QA & Delivery)
 * **Responsabilidades:**
   1. **Redigir o Relatório Técnico (40% da nota):** Estruturar o documento conforme o edital (introdução, arquitetura do sistema, metodologia de treino, otimização INT8, desafios e conclusões).
   2. Coletar e tabular métricas de desempenho para os gráficos do relatório (FPS medido, tempo de inferência da visão vs tempo de decisão do LAYA, acurácia no test set).

@@ -309,7 +309,7 @@ python3 app.py
 ```
 
 Abra o navegador e acesse:  
-👉 **`http://localhost:5000`**
+**`http://localhost:5000`**
 
 Você verá o vídeo rodando, a detecção alternando entre os estados, a decisão do LAYA sendo calculada e o comando virtual para o STM32 sendo disparado.
 
