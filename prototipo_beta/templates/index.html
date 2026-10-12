@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beta SIL - Célula de Inspeção Edge AI (Arduino UNO Q)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #0d1117;
+            --bg-card: #161b22;
+            --border-color: #30363d;
+            --text-primary: #f0f6fc;
+            --text-secondary: #8b949e;
+        }
+
+        body { 
+            background-color: var(--bg-main) !important; 
+            color: var(--text-primary) !important; 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+        }
+
+        /* Garante que todo texto seja perfeitamente legível e claro */
+        h1, h2, h3, h4, h5, h6, p, span, strong, div, label {
+            color: var(--text-primary);
+        }
+
+        .text-muted, small.text-muted {
+            color: #a0aec0 !important;
+        }
+
+        .card { 
+            background-color: var(--bg-card) !important; 
+            border: 1px solid var(--border-color) !important; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        .badge-decisao { 
+            font-size: 1.4rem; 
+            padding: 10px 22px; 
+            border-radius: 8px; 
+            font-weight: 800; 
+            letter-spacing: 1px;
+            color: #ffffff !important;
+        }
+
+        .stream-box { 
+            background-color: #000; 
+            border-radius: 8px; 
+            min-height: 480px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            border: 1px solid #21262d;
+        }
+
+        pre { 
+            font-size: 0.85rem; 
+            color: #58a6ff !important;
+            background-color: #090d13 !important;
+            border: 1px solid #30363d;
+        }
+        
+        /* Simulação Visual do Servomotor / Cancela */
+        .servo-container {
+            width: 100%;
+            height: 130px;
+            background: #090d13;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #30363d;
+        }
+
+        .servo-pivot {
+            width: 26px;
+            height: 26px;
+            background: #484f58;
+            border-radius: 50%;
+            position: absolute;
+            left: 50px;
+            bottom: 30px;
+            border: 3px solid #8b949e;
+            z-index: 2;
+        }
+
+        .servo-arm {
+            position: absolute;
+            left: 62px;
+            bottom: 40px;
+            width: 145px;
+            height: 14px;
+            background: linear-gradient(90deg, #1f6feb, #58a6ff);
+            border-radius: 7px;
+            transform-origin: 0% 50%;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1;
+            box-shadow: 0 0 12px rgba(88, 166, 255, 0.6);
+        }
+
+        .esteira-linha {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 25px;
+            height: 4px;
+            background: #30363d;
+            border-bottom: 2px dashed #8b949e;
+        }
+    </style>
+</head>
+<body class="p-3 p-md-4">
+    <div class="container-fluid">
+        <!-- Topo da Aplicação -->
+        <header class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom border-secondary">
+            <div>
+                <h3 class="mb-0 text-white fw-bold">Célula de Inspeção com Decisão Dinâmica (LAYA)</h3>
+                <span class="text-muted small">Target Hardware: <strong>Arduino UNO Q</strong> (Qualcomm Dragonwing QRB2210 + STM32U585)</span>
+            </div>
+            <div>
+                <span class="badge bg-success fs-6 px-3 py-2">Motor: LAYA Real (ModernBERT)</span>
+                <span class="badge bg-primary fs-6 px-3 py-2 ms-1">Beta SIL</span>
+            </div>
+        </header>
+
+        <div class="row g-4">
+            <!-- Coluna Esquerda: Feed de Vídeo -->
+            <div class="col-lg-7">
+                <div class="card p-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2 px-1">
+                        <span class="fw-bold text-white">Feed da Câmera / Esteira em Loop</span>
+                        <span class="badge bg-danger">LIVE</span>
+                    </div>
+                    <div class="stream-box">
+                        <img src="/video_feed" class="img-fluid rounded" alt="Feed da Câmera em Tempo Real">
+                    </div>
+                    <div class="d-flex justify-content-between p-2 mt-2 text-muted small border-top border-secondary">
+                        <span>Status: <strong class="text-success">● Câmera Ativa / Esteira Operando</strong></span>
+                        <span>Resolução: <strong class="text-white">640x480</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coluna Direita: Telemetria, LAYA e STM32 -->
+            <div class="col-lg-5">
+                <!-- 1. Telemetria do Sistema -->
+                <div class="card p-3 mb-3">
+                    <h5 class="text-info border-bottom border-secondary pb-2 fw-bold">1. Telemetria do Sistema (Edge Metrics)</h5>
+                    <div class="row text-center mt-2">
+                        <div class="col-4">
+                            <h2 id="fps" class="text-success mb-0 fw-bold">0</h2>
+                            <small class="text-muted fw-bold">FPS Vídeo (&ge; 0.5)</small>
+                        </div>
+                        <div class="col-4">
+                            <h2 id="cpu" class="text-warning mb-0 fw-bold">0%</h2>
+                            <small class="text-muted fw-bold">Uso de CPU</small>
+                        </div>
+                        <div class="col-4">
+                            <h2 id="latencia_laya" class="text-info mb-0 fw-bold">0 ms</h2>
+                            <small class="text-muted fw-bold">Latência LAYA</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Camada Cognitiva LAYA -->
+                <div class="card p-3 mb-3">
+                    <h5 class="text-primary border-bottom border-secondary pb-2 fw-bold">2. Camada Cognitiva (LAYA Real - System One)</h5>
+                    <div class="mt-2">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="text-white">Defeito Detectado:</span>
+                            <strong id="defeito" class="text-white fs-6">Aguardando...</strong>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="text-white fw-bold">Decisão Estruturada:</span>
+                            <span id="decisao" class="badge bg-secondary badge-decisao">AGUARDANDO</span>
+                        </div>
+
+                        <!-- Barras de Distribuição de Probabilidades -->
+                        <div class="p-2 rounded mb-3" style="background-color: #090d13; border: 1px solid #30363d;">
+                            <span class="text-muted small text-uppercase fw-bold d-block mb-2">Distribuição de Probabilidades (LAYA):</span>
+                            
+                            <!-- Aprovado -->
+                            <div class="mb-2">
+                                <div class="d-flex justify-content-between small mb-1">
+                                    <span class="text-success fw-bold">APROVADO</span>
+                                    <span id="prob_aprovado_val" class="text-success fw-bold">0%</span>
+                                </div>
+                                <div class="progress" style="height: 12px; background-color: #21262d;">
+                                    <div id="bar_aprovado" class="progress-bar bg-success" role="progressbar" style="width: 0%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Retrabalho -->
+                            <div class="mb-2">
+                                <div class="d-flex justify-content-between small mb-1">
+                                    <span class="text-warning fw-bold">RETRABALHO</span>
+                                    <span id="prob_retrabalho_val" class="text-warning fw-bold">0%</span>
+                                </div>
+                                <div class="progress" style="height: 12px; background-color: #21262d;">
+                                    <div id="bar_retrabalho" class="progress-bar bg-warning" role="progressbar" style="width: 0%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Descarte -->
+                            <div>
+                                <div class="d-flex justify-content-between small mb-1">
+                                    <span class="text-danger fw-bold">DESCARTE</span>
+                                    <span id="prob_descarte_val" class="text-danger fw-bold">0%</span>
+                                </div>
+                                <div class="progress" style="height: 12px; background-color: #21262d;">
+                                    <div id="bar_descarte" class="progress-bar bg-danger" role="progressbar" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <details>
+                            <summary class="text-muted small" style="cursor: pointer;">Ver Estado JSON Bruto</summary>
+                            <pre id="json_state" class="p-2 rounded mt-2">{}</pre>
+                        </details>
+                    </div>
+                </div>
+
+                <!-- 3. Atuação Física de Borda (STM32U585) -->
+                <div class="card p-3">
+                    <h5 class="text-danger border-bottom border-secondary pb-2 fw-bold">3. Atuação Física de Borda (STM32U585)</h5>
+                    <div class="mt-2">
+                        <!-- Simulação Visual da Cancela / Servo -->
+                        <div class="servo-container mb-3">
+                            <div class="esteira-linha"></div>
+                            <div class="servo-pivot"></div>
+                            <div id="servo_arm" class="servo-arm" style="transform: rotate(0deg);"></div>
+                            <div class="position-absolute end-0 top-0 p-2 text-end">
+                                <span class="badge bg-dark border border-secondary text-info fs-6">
+                                    Servo SG90: <span id="servo_graus" class="fw-bold">0°</span>
+                                </span><br>
+                                <span class="text-muted small fw-bold">PWM: <span id="pwm_sinal" class="text-white">1000</span> µs</span>
+                            </div>
+                        </div>
+
+                        <div id="stm32_alerta" class="alert alert-secondary py-2 mb-2" role="alert">
+                            <strong id="stm32_status" class="fs-6">Aguardando decisão...</strong>
+                        </div>
+                        <small class="text-muted d-block" style="font-size: 0.80rem;">
+                            * No Arduino UNO Q real, o chip STM32U585 recebe esta ordem e comuta o sinal PWM no pino físico do servomotor da bancada.
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        setInterval(() => {
+            fetch('/telemetria')
+                .then(r => r.json())
+                .then(data => {
+                    // Telemetria
+                    document.getElementById('fps').innerText = data.fps;
+                    document.getElementById('cpu').innerText = data.cpu_usage + '%';
+                    document.getElementById('latencia_laya').innerText = data.latencia_laya_ms + ' ms';
+                    document.getElementById('defeito').innerText = `${data.defeito} (${data.confianca}%)`;
+                    
+                    // Decisão LAYA
+                    const badge = document.getElementById('decisao');
+                    badge.innerText = data.decisao_laya;
+                    if(data.decisao_laya === "APROVADO") {
+                        badge.className = "badge bg-success badge-decisao";
+                    } else if(data.decisao_laya === "RETRABALHO") {
+                        badge.className = "badge bg-warning text-dark badge-decisao";
+                    } else if(data.decisao_laya === "DESCARTE") {
+                        badge.className = "badge bg-danger badge-decisao";
+                    } else {
+                        badge.className = "badge bg-secondary badge-decisao";
+                    }
+
+                    // Distribuição de Probabilidades
+                    const probs = data.probabilidades_laya || {};
+                    const pAprov = probs.APROVADO || 0;
+                    const pRetrab = probs.RETRABALHO || 0;
+                    const pDesc = probs.DESCARTE || 0;
+
+                    document.getElementById('prob_aprovado_val').innerText = pAprov + '%';
+                    document.getElementById('bar_aprovado').style.width = pAprov + '%';
+
+                    document.getElementById('prob_retrabalho_val').innerText = pRetrab + '%';
+                    document.getElementById('bar_retrabalho').style.width = pRetrab + '%';
+
+                    document.getElementById('prob_descarte_val').innerText = pDesc + '%';
+                    document.getElementById('bar_descarte').style.width = pDesc + '%';
+
+                    // JSON
+                    document.getElementById('json_state').innerText = JSON.stringify(data.json_laya, null, 2);
+
+                    // Atuação Física (STM32)
+                    const angulo = data.angulo_stm32 || 0;
+                    document.getElementById('servo_arm').style.transform = `rotate(-${angulo}deg)`;
+                    document.getElementById('servo_graus').innerText = angulo + '°';
+                    document.getElementById('pwm_sinal').innerText = data.pwm_us || 1000;
+                    document.getElementById('stm32_status').innerText = data.status_stm32;
+
+                    const alertaBox = document.getElementById('stm32_alerta');
+                    if (data.cor_stm32 === "success") {
+                        alertaBox.className = "alert alert-success py-2 mb-2 text-dark fw-bold";
+                    } else if (data.cor_stm32 === "warning") {
+                        alertaBox.className = "alert alert-warning py-2 mb-2 text-dark fw-bold";
+                    } else if (data.cor_stm32 === "danger") {
+                        alertaBox.className = "alert alert-danger py-2 mb-2 text-white fw-bold";
+                    } else {
+                        alertaBox.className = "alert alert-secondary py-2 mb-2 text-white";
+                    }
+                })
+                .catch(err => console.error("Erro na telemetria:", err));
+        }, 350);
+    </script>
+</body>
+</html>
