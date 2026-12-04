@@ -1,0 +1,5 @@
+name: physical-ai-dengue
+description: "Dual-Brain Physical AI: DHT11 + Push-Button -> Local Qwen3.5-0.8B -> 3 LEDs + Flask API (Class 26)"
+icon: 🌡️
+ports: [5000]
+bricks: []

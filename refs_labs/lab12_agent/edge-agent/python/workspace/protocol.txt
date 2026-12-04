@@ -1,0 +1,3 @@
+DENGUE EDGE MONITORING PROTOCOL:
+- If ALERT_LEVEL is HIGH: turn built-in LED ON (state=true) and set LED matrix to "alert".
+- If ALERT_LEVEL is LOW: turn built-in LED OFF (state=false) and set LED matrix to "ok".

@@ -1,60 +1,56 @@
-# Célula de Inspeção e Roteamento de Qualidade com Política Dinâmica
+# Edge Safety Co-Pilot (IESTI05 - Projeto Final Parte 2)
 
-> **Sistemas de Machine Learning em Borda (Edge AI)**  
-> **Plataforma:** Arduino UNO Q (Qualcomm Dragonwing QRB2210 + STM32U585) + Câmera + Servomotor SG90  
-> **Motor de Decisão:** LAYA (*System One Decision Model*, `convaiinnovations/laya`)  
+Sistema embarcado de monitoramento e seguranca industrial/laboratorial 100% offline, executado no **Arduino UNO Q** (arquitetura hibrida MPU Linux Qualcomm + MCU STM32U585/Zephyr).
 
----
+## Visao Geral
 
-## Visão Geral do Projeto
+O projeto substitui regras rigidas (`if/else`) por raciocinio contextual local usando um Small Language Model (SLM) quantizado em 4-bit via `llama.cpp`:
+1. **MCU (STM32):** Leitura continua de sensores fisicos (Gas/Fumaca MQ-2 e Presenca/Proximidade HC-SR04 ou PIR) e controle de atuadores (LEDs de status e Buzzer ativo 5V).
+2. **MPU (Linux):** O servidor `llama-server` processa a telemetria combinada, aplica *Function Calling* com saida estruturada (JSON Schema / Pydantic) para acionar alertas e gera pareceres tecnicos em linguagem natural.
 
-Este projeto implementa uma **célula automatizada de controle de qualidade e triagem de peças em borda (Edge AI)** voltada a ambientes industriais. O sistema captura imagens em tempo real de peças em trânsito por uma estação de testes, identifica anomalias visuais, processa o contexto de conformidade por meio do modelo de decisão calibrada **LAYA** e aciona atuadores físicos para classificação mecânica determinística.
-
-### Arquitetura em Três Camadas (Dual-Brain)
-
-1. **Percepção (Edge Vision):**
-   - Execução no ambiente Linux (Debian) do processador de aplicação Qualcomm QRB2210.
-   - Inferência leve via TensorFlow Lite INT8 (`YOLOv8n` ou `MobileNetV3`) detectando classes de integridade (`peca_ok`, `defeito_leve`, `defeito_grave`).
-2. **Cognição e Decisão (LAYA):**
-   - Modelo *System One* baseado na arquitetura ModernBERT/mmBERT (~421M parâmetros).
-   - Recebe o estado contextual da peça em formato JSON estruturado e retorna decisões calibradas em milissegundos (`APROVADO`, `RETRABALHO`, `DESCARTE`) com distribuição de probabilidades por ação.
-3. **Atuação Determinística (STM32U585):**
-   - Microcontrolador ARM Cortex-M33 em tempo real gerenciando temporização determinística, controle PWM do microsservo SG90 (posicionamento da cancela de triagem) e sinalização de status.
-
----
-
-## Estrutura do Repositório
+## Estrutura do Repositorio
 
 ```text
-├── ROTEIRO_PROJETO.md       # Especificação técnica completa, arquitetura e checklist
-├── GUIA_VERSAO_BETA.md      # Guia passo a passo de desenvolvimento do protótipo SIL
-├── README.md                # Apresentação do projeto e instruções de execução
-└── prototipo_beta/          # Protótipo preliminar Software-in-the-Loop (SIL)
-    ├── app.py               # Servidor Flask com inferência LAYA e Mock STM32
-    ├── requirements.txt     # Dependências Python essenciais
-    └── templates/
-        └── index.html       # Dashboard web com telemetria (FPS, CPU) e stream
+.
+├── README.md
+├── requirements.txt
+├── config.yaml              # Parametros de pinos, limiares e endpoint do SLM
+├── hardware.py              # Interface com o MCU via Bridge RPC
+├── inference.py             # Cliente SLM, Function Calling e validacao JSON
+├── main.py                  # Loop principal, logging e dashboard/terminal
+├── utils.py                 # Funcoes auxiliares e metricas
+├── sketch/                  # Firmware Zephyr/Arduino para o STM32
+├── data/                    # Logs CSV/JSON gerados em execucao
+├── tests/                   # Testes unitarios e de integracao
+├── docs/
+│   └── guias_membros/       # Guias individuais de divisao de tarefas
+└── refs_labs/               # Codigos base reaproveitados dos laboratorios
 ```
 
----
+## Divisao da Equipe
 
-## Execução do Protótipo Beta (SIL)
+Os detalhes, arquivos de referencia e checklists de cada integrante estao em `docs/guias_membros/`:
 
-O protótipo permite validar a pipeline completa de software, inferência cognitiva e telemetria web em ambiente de simulação antes do deploy no hardware físico:
+- **Igor** — Hardware, Protoboard & Firmware MCU: [IGOR_HARDWARE_MCU.md](docs/guias_membros/IGOR_HARDWARE_MCU.md)
+- **Guilherme** — Motor de IA, Prompts & Function Calling: [GUILHERME_SLM_INFERENCE.md](docs/guias_membros/GUILHERME_SLM_INFERENCE.md)
+- **Jonny** — Integracao Python, Logging & Interface: [JONNY_INTEGRACAO_INTERFACE.md](docs/guias_membros/JONNY_INTEGRACAO_INTERFACE.md)
+- **Diogo** — Validacao, Documentacao PDF & Video: [DIOGO_VALIDACAO_DOCS_VIDEO.md](docs/guias_membros/DIOGO_VALIDACAO_DOCS_VIDEO.md)
+
+## Referencias dos Laboratorios (`refs_labs/`)
+
+Para acelerar o desenvolvimento, a pasta `refs_labs/` contem implementacoes ja testadas no Arduino UNO Q:
+- `refs_labs/lab11_json/`: Cliente Python para `llama-server` com JSON estrito.
+- `refs_labs/lab12_agent/`: Exemplo de agente com *Tool/Function Calling* acionando atuadores no MCU.
+- `refs_labs/lab13_dual_brain/`: Projeto completo Dual-Brain (Bridge RPC + Flask + `sketch.ino` + configuracao `systemd`).
+- `refs_labs/lab14_rag/`: Pipeline RAG local com `sqlite-vec` (opcional para consulta a normas de seguranca).
+- `refs_labs/pdf_compiler/`: Script WeasyPrint para gerar os PDFs finais a partir de Markdown.
+
+## Setup Rapido (na placa Arduino UNO Q)
 
 ```bash
-# 1. Acesse o diretório do protótipo
-cd prototipo_beta
-
-# 2. Configure e ative o ambiente virtual
-python3 -m venv venv
-source venv/bin/activate
-
-# 3. Instale as dependências
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
-
-# 4. Inicie o servidor
-python app.py
 ```
 
-Acesse a interface no navegador em: **`http://localhost:5000`**.
+Certifique-se de que o servico `llama-server` esteja ativo na porta configurada em `config.yaml` antes de iniciar `python main.py`.

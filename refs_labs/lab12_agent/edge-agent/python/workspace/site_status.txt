@@ -1,0 +1,6 @@
+SITE: Itajuba-Campus-Lab05
+TEMP_C: 32.1
+HUMIDITY_PCT: 88
+STANDING_WATER: true
+ALERT_LEVEL: HIGH
+ACTION_REQUIRED: Turn ON the built-in LED and display the "alert" pattern on the LED matrix.

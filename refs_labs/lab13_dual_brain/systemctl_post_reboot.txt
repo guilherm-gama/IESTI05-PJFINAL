@@ -1,0 +1,22 @@
+arduino@uno-q:~$ uptime
+ 19:13:44 up 0 min,  1 user,  load average: 3.45, 0.89, 0.30
+
+arduino@uno-q:~$ systemctl status llama-server.service --no-pager
+● llama-server.service - Local LLM Inference Server (llama.cpp) on Arduino UNO Q
+     Loaded: loaded (/etc/systemd/system/llama-server.service; enabled; preset: enabled)
+     Active: active (running) since Tue 2026-12-01 19:13:26 UTC; 17s ago
+ Invocation: 04bef37593724161927788e4f7025d3d
+   Main PID: 555 (llama-server)
+      Tasks: 16 (limit: 4585)
+     Memory: 1.7G (peak: 1.7G)
+        CPU: 8.617s
+     CGroup: /system.slice/llama-server.service
+             └─555 /home/arduino/llama.cpp/build/bin/llama-server -m /home/arduino/models/Qwen_Qwen3.5-0.8B-Q8_0.gguf --alias qwen3.5-0.8b --host 0.0.0.0 --port 8080 --threads 4 --ctx-size 2048 --jinja --reasoning off --reasoning-budget 0
+
+Dec 01 19:13:36 uno-q llama-server[555]: 0.09.641.883 I cmn          init: llama threadpool init, n_threads = 4
+Dec 01 19:13:37 uno-q llama-server[555]: 0.10.122.946 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 2048, kv_unified = 'true'
+Dec 01 19:13:37 uno-q llama-server[555]: 0.10.152.316 I srv  server_run_i: model loaded
+Dec 01 19:13:37 uno-q llama-server[555]: 0.10.153.455 I srv  server_on_li: listening on http://0.0.0.0:8080
+
+$ curl -s http://192.168.1.63:8080/health
+{"status":"ok"}

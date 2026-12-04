@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" font-family="DejaVu Sans, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="960" height="420" fill="#f8fafc" rx="12"/>
+  <text x="480" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Arquitetura Dual-Brain (Arduino UNO Q) — Fluxo Sensor → LLM → LED via Bridge RPC</text>
+
+  <rect x="24" y="56" width="280" height="334" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="164" y="80" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d4ed8">MCU Real-Time (STM32U585)</text>
+  <text x="164" y="98" text-anchor="middle" font-size="11" fill="#475569">ARM Cortex-M33 @ 160 MHz • Zephyr RTOS</text>
+
+  <rect x="48" y="118" width="232" height="72" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="164" y="142" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">1. Leitura Física na MCU</text>
+  <text x="164" y="160" text-anchor="middle" font-size="11" fill="#334155">Pino D13/GND (INPUT_PULLUP)</text>
+  <text x="164" y="176" text-anchor="middle" font-size="11" fill="#334155">Sensor de Água Parada (SECO / WET)</text>
+
+  <rect x="48" y="290" width="232" height="80" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+  <text x="164" y="314" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">6. Atuação Física (RGB + Matriz)</text>
+  <text x="164" y="334" text-anchor="middle" font-size="11" fill="#15803d">LED3/LED4 Verde + "OK" (LOW)</text>
+  <text x="164" y="352" text-anchor="middle" font-size="11" fill="#b91c1c">LED3/LED4 Vermelho + "!" (HIGH)</text>
+
+  <rect x="334" y="148" width="150" height="176" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-dasharray="6,3"/>
+  <text x="409" y="178" text-anchor="middle" font-size="14" font-weight="bold" fill="#92400e">2 &amp; 5. Bridge RPC</text>
+  <text x="409" y="198" text-anchor="middle" font-size="11" fill="#78350f">Arduino_RouterBridge</text>
+  <text x="409" y="216" text-anchor="middle" font-size="11" fill="#78350f">MsgPack over IPC/UART</text>
+  <text x="409" y="246" text-anchor="middle" font-size="11" font-weight="bold" fill="#2563eb">get_sensor_data() →</text>
+  <text x="409" y="286" text-anchor="middle" font-size="11" font-weight="bold" fill="#059669">← set_risk_led(level)</text>
+
+  <rect x="514" y="56" width="422" height="334" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="725" y="80" text-anchor="middle" font-size="14" font-weight="bold" fill="#15803d">MPU Linux (Qualcomm QRB2210)</text>
+  <text x="725" y="98" text-anchor="middle" font-size="11" fill="#475569">4× ARM Cortex-A53 @ 2.0 GHz • Debian 13 (4 GB RAM)</text>
+
+  <rect x="538" y="118" width="374" height="84" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="725" y="141" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">3. App Python + Flask API (:5000)</text>
+  <text x="725" y="160" text-anchor="middle" font-size="11" fill="#334155">Combina leitura MCU + Temp. SoC (/sys/class/thermal),</text>
+  <text x="725" y="176" text-anchor="middle" font-size="11" fill="#334155">valida JSON {"risk","reason"} e expõe /api/status na rede</text>
+  <text x="725" y="192" text-anchor="middle" font-size="10" fill="#64748b">Container arduino-app-cli (physical-ai-dengue)</text>
+
+  <rect x="538" y="256" width="374" height="114" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="725" y="280" text-anchor="middle" font-size="13" font-weight="bold" fill="#5b21b6">4. Serviço systemd: llama-server (:8080)</text>
+  <text x="725" y="300" text-anchor="middle" font-size="11" fill="#334155">Modelo: Qwen3.5-0.8B (Q8_0, 797 MB, 100% Offline)</text>
+  <text x="725" y="318" text-anchor="middle" font-size="11" fill="#334155">POST /v1/chat/completions → Veredito JSON</text>
+  <text x="725" y="338" text-anchor="middle" font-size="11" font-weight="bold" fill="#6d28d9">Persiste após reboot (Restart=always)</text>
+  <text x="725" y="356" text-anchor="middle" font-size="10" fill="#64748b">~8.1 tok/s geração • ~1.7 GB RAM cgroup</text>
+
+  <line x1="280" y1="154" x2="332" y2="180" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+  <line x1="484" y1="180" x2="536" y2="154" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+
+  <line x1="680" y1="202" x2="680" y2="254" stroke="#1e293b" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <text x="672" y="233" text-anchor="end" font-size="11" fill="#334155">HTTP Prompt</text>
+
+  <line x1="770" y1="254" x2="770" y2="202" stroke="#059669" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+  <text x="778" y="233" text-anchor="start" font-size="11" fill="#059669">JSON Verdict</text>
+
+  <line x1="538" y1="190" x2="486" y2="286" stroke="#059669" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+  <line x1="334" y1="286" x2="282" y2="330" stroke="#059669" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+</svg>

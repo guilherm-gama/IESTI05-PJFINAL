@@ -1,36 +1,25 @@
-# Ambientes Virtuais Python
-prototipo_beta/venv/
-venv/
-env/
-ENV/
-*.venv
-
-# Caches e Bytecode
+# Python
 __pycache__/
 *.py[cod]
-*$py.class
-.pytest_cache/
+*.pyo
+.venv/
+venv/
+env/
 
-# Arquivos de Sistema e IDE
+# Modelos pesados e bancos locais
+models/*.gguf
+*.gguf
+*.bin
+*.db
+
+# Logs e dados gerados em execucao
+data/*.csv
+data/*.json
+logs/
+*.log
+
+# Arquivos de sistema / IDE
+.DS_Store
+Thumbs.db
 .vscode/
 .idea/
-*.swp
-*.swo
-.DS_Store
-*Zone.Identifier
-
-# Arquivos de Mídia Pesados / Gravações de Teste Locais
-*.mp4
-*.avi
-*.mkv
-prototipo_beta/video_teste.mp4
-
-# Logs e Dados Temporários
-*.log
-scratch/
-.system_generated/
-
-# Memória de Contexto e Documentos Locais (Privados)
-AI_MEMORY.md
-GUIA_VERSAO_BETA_LOCAL.md
-
