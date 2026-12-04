@@ -20,3 +20,11 @@ Responsavel pelos testes sistematicos na bancada, elaboracao da documentacao tec
    - Explicacao tecnica rapida do codigo, Function Calling e resultados.
 4. **Empacotamento Final:**
    - Conferir estrutura do ZIP exigida pelo edital (`Report/`, `Code/`, `Video/`, `README.md`) antes do envio no Moodle.
+
+## Entregaveis
+1. **Registro dos Cenarios de Teste:** Resultados documentados dos 4 cenarios na bancada (normal, gas isolado, presenca isolada, risco critico combinado) com logs extraidos de `data/`.
+2. **Relatorios em PDF (`Report/`):**
+   - `Team_X_Final_Report.pdf` (introducao, revisao, arquitetura, implementacao, avaliacao/metricas, casos de falha e conclusoes).
+   - `Technical_Specifications.pdf` (lista de pecas, tabela de pinagem, guia de instalacao, API/funcoes e `config.yaml`).
+3. **Video de Demonstracao (`Video/`):** Arquivo `Team_X_Demo_Video.mp4` (10–15 min) com audio limpo, sistema real em execucao (sem simulacoes), close-up do hardware e metricas visiveis.
+4. **Pacote Final de Submissao:** Arquivo `teamX_project_name_part2.zip` testado e validado com todas as pastas obrigatorias (`Report/`, `Code/`, `Video/`, `README.md`) pronto para upload no Moodle.

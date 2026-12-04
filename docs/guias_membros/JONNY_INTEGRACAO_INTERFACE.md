@@ -19,3 +19,12 @@ Responsavel pela orquestracao do sistema em Python (`hardware.py`, `main.py`, `u
    - Disponibilizar interface clara para demonstracao: terminal interativo (permitindo perguntas do operador ao Co-Piloto) e/ou dashboard Flask em tempo real mostrando sensores, status dos atuadores e ultimo parecer do SLM.
 4. **Testes (`tests/`):**
    - Criar testes unitarios basicos com `pytest` para validacao de parsing, logging e fallback de erro.
+
+## Entregaveis
+1. **Camada de Hardware Python (`hardware.py`):** Metodos `read_sensors()`, `set_led_state()` e `set_buzzer()` integrados ao Bridge RPC com tratamento de excecoes e timeouts.
+2. **Aplicacao Principal e Utilitarios (`main.py`, `utils.py`, `config.yaml`):**
+   - Fluxo continuo funcional lendo configuracoes de `config.yaml`.
+   - Interface de usuario operacional (terminal interativo e/ou painel web Flask) exibindo leituras, status e pareceres em tempo real.
+3. **Persistencia e Metricas (`data/`):**
+   - Geracao automatica de `data/sensor_log.csv`, `data/command_history.json` e `data/performance_metrics.json`.
+4. **Suite de Testes (`tests/`):** Scripts `pytest` cobrindo funcoes criticas (leitura/validacao de dados, logging e tratamento de falhas).

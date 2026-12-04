@@ -17,3 +17,13 @@ Responsavel pela camada de inferencia local no Linux do Arduino UNO Q (`inferenc
    - Implementar **Function Calling** mapeando ferramentas como `set_led_state` e `set_buzzer` para callbacks recebidos do `hardware.py`.
 3. **Engenharia de Prompt:** Ajustar o *system prompt* para diferenciar eventos isolados de riscos combinados (ex.: gas elevado + operador proximo = severidade alta).
 4. **Analise de Limites:** Registrar casos de falha/alucinacao e latencia media (tokens/s e tempo por inferencia) para constar no relatorio final.
+
+## Entregaveis
+1. **Servico SLM Configurado na Placa:** `llama-server` ativo localmente em 4-bit (porta `8080`) com script ou configuracao `systemd` documentada.
+2. **Codigo de Inferencia (`inference.py`):**
+   - Implementacao completa com validacao Pydantic (`SafetyAssessment`), *Function Calling* acionando `set_led_state` e `set_buzzer`, e mecanismo de *retry*/fallback em caso de resposta invalida.
+   - *(Se aplicavel)* Modulo/base RAG em `sqlite-vec` integrado ao fluxo de consulta.
+3. **Documentacao de Prompt e Modelo:**
+   - Justificativa da escolha do modelo (tamanho, quantizacao e uso de RAM dentro do orcamento da placa).
+   - *System prompt* final e esquemas JSON/ferramentas utilizados.
+4. **Relato de Benchmark e Falhas:** Tabela ou log com latencia media de inferencia, tokens/s e exemplos reais de casos de erro/inconsistencia observados nos testes.

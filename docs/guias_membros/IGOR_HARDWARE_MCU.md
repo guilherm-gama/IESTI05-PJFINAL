@@ -24,3 +24,12 @@ Consulte a pasta `refs_labs/lab13_dual_brain/physical-ai-dengue/sketch/`:
    - Criar funcoes RPC para os atuadores (ex.: `set_led_state(status)` para verde/vermelho/amarelo e `set_buzzer(on_off)`).
 3. **Teste Isolado:** Validar na placa que os sensores respondem a estimulos reais (aproximar a mao, aplicar gas/fumaca de isqueiro sem chama ou alcool) e que LEDs/buzzer acionam sem travar o loop.
 4. **Documentacao de Hardware:** Anotar a **tabela de pinagem completa** (pino fisico -> componente -> tipo de sinal) e tirar fotos nitidas da montagem para passar ao Diogo incluir no `Technical_Specifications.pdf`.
+
+## Entregaveis
+1. **Bancada Fisica Montada:** Protoboard com Arduino UNO Q, MQ-2, HC-SR04 (ou PIR), LEDs e Buzzer testados e funcionando sem risco eletrico (divisor de tensao verificado, se aplicavel).
+2. **Firmware na Pasta `sketch/`:**
+   - `sketch/sketch.ino` e `sketch/sketch.yaml` versionados no repositorio, compilando e rodando no STM32 com Bridge RPC ativo.
+3. **Documentacao de Pinagem e Circuito:**
+   - Tabela de pinagem completa (Sensor/Atuador -> Pino -> Tensao/Tipo) e lista final de componentes utilizados.
+   - Fotos nitidas da montagem fisica para inclusao nos PDFs e video.
+4. **Evidencia de Teste:** Registro simples (saida serial ou video curto) mostrando os dois sensores lendo variacoes reais e os dois atuadores respondendo aos comandos RPC.
