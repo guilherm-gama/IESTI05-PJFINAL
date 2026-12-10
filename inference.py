@@ -277,6 +277,10 @@ class SLMInferenceClient:
         if operator_query:
             user_msg += f"Pergunta do operador: {operator_query}\n"
         user_msg += "Acione as ferramentas e gere o JSON final."
+        if operator_query:
+            user_msg += (" O campo report deve responder diretamente à pergunta do operador em português, "
+                         "em até duas frases, com orientação prudente quando pertinente. "
+                         "Não repita apenas a descrição genérica dos exemplos.")
 
         last_error = "unknown"
         total_prompt_tokens = 0
@@ -293,7 +297,14 @@ class SLMInferenceClient:
             total_completion_tokens = 0
             slm_tool_calls = []
             messages: List[Dict[str, Any]] = [
-                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "system", "content": SYSTEM_PROMPT + (
+                    "\nPara consultas do operador, os exemplos são apenas do formato JSON. "
+                    "Responda à pergunta específica no campo report, sem copiar o texto dos exemplos. "
+                    "Use os dados do snapshot quando relevantes. Se perguntarem sua identidade, explique "
+                    "que você é o assistente local de monitoramento da bancada. "
+                    "Não autorize operação, não sugira desligar proteções e não invente medições."
+                    if operator_query else ""
+                )},
                 {"role": "user", "content": user_msg},
             ]
             try:
@@ -309,6 +320,10 @@ class SLMInferenceClient:
                         payload["tools"] = TOOL_SCHEMAS
                         payload["tool_choice"] = "auto"
                     else:
+                        if operator_query:
+                            payload["messages"] = messages + [{"role": "user", "content":
+                                "Gere o JSON final. Responda diretamente no campo report à pergunta: "
+                                + operator_query + ". Não copie os exemplos; não autorize operação."}]
                         payload["response_format"] = {"type": "json_object"}
 
                     data = self._post_completion(endpoint_used, payload)

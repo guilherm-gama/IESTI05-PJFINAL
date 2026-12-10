@@ -102,7 +102,7 @@ O esquema `SafetyAssessment` define severidade, estado proposto dos LEDs, estado
 
 ## e) Testes e avaliação
 
-Os ensaios foram realizados em 10/12/2026, na UNO Q com o aplicativo instalado no container App Lab. As evidências estão reunidas em `docs/evidencias/validacao_final/`. Os hashes dos cinco arquivos implantados coincidiram com os do repositório. As 13 verificações offline com pytest foram aprovadas; são testes com mocks e não substituem a observação dos atuadores.
+Os ensaios foram realizados em 10/12/2026, na UNO Q com o aplicativo instalado no container App Lab. As evidências estão reunidas em `docs/evidencias/validacao_final/`. Os hashes dos cinco arquivos implantados coincidiram com os do repositório. As 13 verificações offline iniciais com pytest foram aprovadas. Após a revisão da interface de consulta, 15 verificações offline foram aprovadas, incluindo duas regressões adicionais; são testes com mocks e não substituem a observação dos atuadores.
 
 ### Benchmark integrado do SLM
 
@@ -120,6 +120,9 @@ O roteiro utiliza três repetições de quatro entradas controladas e uma consul
 | Latência média das inferências sem fallback | 44,915 s |
 | Latência mínima–máxima | 43,477–49,737 s |
 | Prefill médio / geração média | 11,45 / 4,47 tok/s |
+
+Em uma verificação complementar da interface, uma consulta com telemetria controlada válida retornou resposta específica sobre a função do assistente, sem fallback nem correção do guardrail (138,482 s de inferência). Esse ensaio isolado não integra o benchmark de 13 cenários. A resposta do operador passou a ser exibida separadamente do parecer automático.
+
 
 | Cenário | Gás | Distância (cm) | Decisões conformes | Latência média (s) |
 |---|---:|---:|---:|---:|

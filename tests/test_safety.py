@@ -44,3 +44,12 @@ def test_package_rejects_missing_and_empty_video(tmp_path):
     (tmp_path/'Video'/'empty.mp4').touch()
     with pytest.raises(FileNotFoundError, match='MP4'):
         build_package(tmp_path,'Grupo_Guilherme','edge_safety_copilot')
+
+
+def test_dashboard_displays_operator_response_separately():
+    from main import DASHBOARD_HTML
+    assert 'id="operator_answer"' in DASHBOARD_HTML
+    assert 'const data = await response.json()' in DASHBOARD_HTML
+    assert 'answer.textContent = data.assessment.report' in DASHBOARD_HTML
+    refresh = DASHBOARD_HTML.split('async function refreshStatus()', 1)[1].split('async function askCopilot()', 1)[0]
+    assert 'operator_answer' not in refresh

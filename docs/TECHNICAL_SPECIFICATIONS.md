@@ -204,7 +204,7 @@ python main.py --cli --server-url http://IP_DA_PLACA:5000
 
 - `EdgeSafetyOrchestrator`: coordena o **loop rápido reativo (`0,25 s`)** (reflexo imediato com filtragem de eco no firmware e 3 faixas: `>= 30 cm` Azul, `15 ≤ d < 30 cm` Azul+Vermelho, `< 15 cm` Vermelho + Buzzer) e o **worker assíncrono do SLM** (disparado no boot, em mudanças de regime ou a cada `90 s`), sem permitir pausa pela API. Apenas o loop rápido escreve nos atuadores; Function Calling é consultivo. Telemetria inválida exige estado crítico e buzzer ligado, quando a comunicação com MCU permite.
 - Endpoints REST (`0.0.0.0:5000`):
-  - `GET /`: Dashboard Web HTML escuro com atualização a cada `1 s`, barra de progresso durante inferência SLM, pergunta do operador e histórico de comandos.
+  - `GET /`: Dashboard Web HTML escuro com atualização a cada `1 s`, barra de progresso durante inferência SLM, pergunta do operador com resposta separada do parecer automático, indicação de espera/fallback e histórico de comandos.
   - `GET /api/status`: Snapshot completo (telemetria, tags, diagnóstico, estado do SLM, último `SafetyAssessment`, métricas acumuladas, recursos e comandos).
   - `GET /api/telemetry` e `GET /api/diag`: Proxies diretos de telemetria e diagnóstico do STM32.
   - `POST /api/ask`: Recebe `{"query": "..."}` e executa inferência contextual do SLM sobre a bancada atual.

@@ -240,3 +240,24 @@ def test_incomplete_telemetry_bypasses_slm_and_preserves_critical_alarm():
             assert client.last_metrics["used_fallback"] is True
             assert client.last_metrics["tokens_per_sec"] == 0.0
             assert client.last_metrics["guardrail_overrode"] is True
+
+
+def test_operator_query_repeated_after_tools():
+    client = SLMInferenceClient(SAMPLE_CONFIG)
+    q = "Que cuidados devo tomar?"
+    first = _mock_response({"role": "assistant", "tool_calls": [
+        {"id": "1", "function": {"name": "set_led_state", "arguments": '{"status":"normal"}'}},
+        {"id": "2", "function": {"name": "set_buzzer", "arguments": '{"active":false}'}}
+    ]})
+    answer = "Mantenha a distância e acompanhe a leitura dos sensores."
+    last = _mock_response({"role": "assistant", "content": json.dumps({
+        "severity": "low", "led_state": "normal", "buzzer_active": False, "report": answer
+    })})
+    with patch("inference.requests.post", side_effect=[first, last]) as post:
+        result = client.analyze_telemetry(
+            {"gas_index": 110, "distance_cm": 60, "echo_ok": True}, {}, operator_query=q)
+    payload = post.call_args_list[1].kwargs["json"]
+    assert q in payload["messages"][-1]["content"]
+    assert payload["response_format"] == {"type": "json_object"}
+    assert result.report == answer
+    assert not client.last_metrics["guardrail_overrode"]

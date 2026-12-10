@@ -32,7 +32,7 @@ python -m pytest -q tests/test_inference_unit.py tests/test_jonny_integration_un
 python main.py --cli --server-url http://IP_DA_PLACA:5000
 ```
 
-O dashboard apresenta telemetria, diagnóstico, estado dos atuadores e métricas; o operador pode enviar perguntas. A API disponibiliza `GET /api/status`, `GET /api/telemetry`, `GET /api/diag`, `POST /api/ask` e `POST /api/evaluate`. As avaliações com telemetria injetada são simuladas e não atuam no hardware. Os comandos manuais e a pausa do modo reativo retornam HTTP 409.
+O dashboard apresenta telemetria, diagnóstico, estado dos atuadores e métricas; o operador pode enviar perguntas e visualizar a resposta em um campo próprio, preservado durante as avaliações automáticas. A interface indica espera, falhas e fallback. A API disponibiliza `GET /api/status`, `GET /api/telemetry`, `GET /api/diag`, `POST /api/ask` e `POST /api/evaluate`. As avaliações com telemetria injetada são simuladas e não atuam no hardware. Os comandos manuais e a pausa do modo reativo retornam HTTP 409.
 
 Na UNO Q, o script `scripts/benchmark_api.py --out DIRETORIO_NOVO` executa os cenários controlados, monitora a telemetria e registra os resultados. `scripts/validate_fallback.py` testa um cliente isolado no container App Lab sem interromper o servidor real. O resultado dos ensaios está em `docs/evidencias/validacao_final/resultados.json`.
 

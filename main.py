@@ -125,6 +125,12 @@ DASHBOARD_HTML = """<!doctype html>
     </div>
     <div class="progress" id="slm_progress"><div class="progress-bar"></div></div>
     <div class="report-box" id="slm_report">Aguardando primeira avaliação do modelo local...</div>
+    <div class="report-box" id="operator_box" style="border-left-color:#4ade80" aria-live="polite">
+      <div class="label">Resposta à pergunta do operador</div>
+      <div id="operator_question" class="small" style="margin-top:5px"></div>
+      <div id="operator_answer" style="white-space:pre-wrap">Envie uma pergunta para obter uma resposta específica.</div>
+      <div id="operator_meta" class="small" style="margin-top:5px"></div>
+    </div>
     <div class="ask-row">
       <input type="text" id="ask_input" placeholder="Pergunte ao Co-Piloto (ex.: Posso operar sem exaustor agora?)" onkeydown="if(event.key==='Enter') askCopilot();">
       <button id="btn_ask" onclick="askCopilot()">Perguntar ao Co-Piloto</button>
@@ -245,18 +251,36 @@ async function refreshStatus() {
 async function askCopilot() {
   const inp = document.getElementById("ask_input");
   const q = inp.value.trim();
-  if (!q) return;
-  document.getElementById("btn_ask").disabled = true;
+  const btn = document.getElementById("btn_ask");
+  if (!q || btn.disabled) return;
+  const answer = document.getElementById("operator_answer");
+  const meta = document.getElementById("operator_meta");
+  document.getElementById("operator_question").textContent = "Pergunta: " + q;
+  answer.textContent = "Consulta enviada. Aguardando o modelo local (pode haver uma avaliação automática em andamento)...";
+  meta.textContent = "";
+  btn.disabled = true;
+  btn.textContent = "Aguardando resposta...";
   try {
-    await fetch("/api/ask", {
+    const response = await fetch("/api/ask", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ query: q })
     });
-    inp.value = "";
+    const data = await response.json();
+    if (!response.ok) throw new Error(typeof data.detail === "string" ? data.detail : "HTTP " + response.status);
+    if (!data.assessment || !data.assessment.report) throw new Error("Resposta sem parecer");
+    answer.textContent = data.assessment.report;
+    const m = data.metrics || {};
+    meta.textContent = "Snapshot da consulta | " + (m.latency_sec ?? "--") + " s de inferência | " +
+      (m.used_fallback ? "Fallback determinístico (modelo não respondeu)" : m.guardrail_overrode ? "Parecer corrigido pelo guardrail" : "Resposta do SLM local");
+    if (inp.value.trim() === q) inp.value = "";
     await refreshStatus();
+  } catch (e) {
+    answer.textContent = "Falha ao consultar: " + e.message;
+    meta.textContent = "Tente novamente; o controle reativo continua independente.";
   } finally {
-    document.getElementById("btn_ask").disabled = false;
+    btn.disabled = false;
+    btn.textContent = "Perguntar ao Co-Piloto";
   }
 }
 
