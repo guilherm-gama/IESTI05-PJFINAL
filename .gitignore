@@ -18,8 +18,18 @@ data/*.json
 logs/
 *.log
 
+# Pacote de submissao
+dist/
+*.zip
+
 # Arquivos de sistema / IDE
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+
+# Ferramentas locais
+.pytest_cache/
+.cache/
+*.bak
+PROGRESSO_AGENTE.md

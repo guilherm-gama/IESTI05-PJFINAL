@@ -1,5 +1,0 @@
-name: edge-agent
-description: "Edge AI Agent with Hardware Tools (Class 24 - IESTI05)"
-icon: 🤖
-ports: [5000]
-bricks: []
